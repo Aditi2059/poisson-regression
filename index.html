@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework · Aditi Maharjan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="main-container">
+    <header>
+      <div class="student-info">
+        <h1>Aditi Maharjan</h1>
+        <p>
+          <span><i class="fas fa-id-card"></i> Matricola 2287561</span>
+          <span><i class="fas fa-envelope"></i> aditi.maharjan67@gmail.com</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="exercise-card">
+        <h2><i class="fas fa-chart-line" style="color:#ffb347;"></i> Exercise 1 — Poisson Process Simulation</h2>
+        <p style="margin-bottom: 16px; font-size: 1.05rem;">
+          Simulate a Poisson process with rate <span class="math">λ = 3</span>.
+          Empirical distributions of arrival times and interarrival times are compared with theoretical ones.
+        </p>
+
+        <div class="flex-row">
+          <div class="flex-col">
+            <h3><i class="fas fa-clock"></i> Interarrival times</h3>
+            <div class="canvas-wrapper">
+              <canvas id="interarrivalChart"></canvas>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-label">Empirical mean</div>
+                <div class="stat-value" id="empMeanInter">—</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Theoretical mean (1/λ)</div>
+                <div class="stat-value">0.3333</div>
+              </div>
+            </div>
+            <p class="small-note">Exponential(λ) distribution: pdf λe<sup>-λt</sup>.</p>
+          </div>
+          <div class="flex-col">
+            <h3><i class="fas fa-calendar-alt"></i> Arrival times (t<sub>k</sub>)</h3>
+            <div class="canvas-wrapper">
+              <canvas id="arrivalChart"></canvas>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-label">Empirical mean</div>
+                <div class="stat-value" id="empMeanArrival">—</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-label">Theoretical mean (k/λ)</div>
+                <div class="stat-value" id="theoMeanArrival">—</div>
+              </div>
+            </div>
+            <p class="small-note">Gamma(k, λ) distribution for the k-th arrival.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px;">
+          <button class="btn" id="simulateBtn"><i class="fas fa-play"></i> Simulate new process (λ=3)</button>
+          <button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+
+        <div class="theorem-box">
+          <i class="fas fa-square-root-alt"></i>
+          <strong>Theoretical results (proof sketch):</strong>
+          For a Poisson process with rate λ, interarrival times are i.i.d. Exp(λ).
+          The k-th arrival time <span class="math">t_k ~ Gamma(k, λ)</span>.
+          <br>• <strong>E[interarrival] = 1/λ</strong>, Var = 1/λ². <br>
+          • <strong>E[t<sub>k</sub>] = k/λ</strong>, Var = k/λ².
+          <br><em>Proof:</em> The number of arrivals in [0,t] is Poisson(λt).
+          Then P(t<sub>k</sub> ≤ t) = P(N(t) ≥ k) = 1 - ∑<sub>i=0</sub><sup>k-1</sup> e<sup>-λt</sup>(λt)<sup>i</sup>/i!,
+          differentiating gives Gamma pdf. Interarrival exponentiality follows from independent increments.
+        </div>
+
+        <h3 style="margin-top: 28px;"><i class="fas fa-vector-square"></i> 1.B Cauchy–Schwarz inequality</h3>
+        <div class="theorem-box" style="background: #edf3fe;">
+          <i class="fas fa-check-circle" style="color: #2b5797;"></i>
+          <strong>Proof:</strong> For any vectors <span class="math">x, y ∈ ℝ<sup>n</sup></span>,
+          consider <span class="math">‖x - t y‖² ≥ 0</span> for all t ∈ ℝ.
+          Expand: <span class="math">‖x‖² - 2t (x·y) + t²‖y‖² ≥ 0</span>.
+          This quadratic in t has discriminant ≤ 0: <span class="math">(2x·y)² - 4‖x‖²‖y‖² ≤ 0</span> ⇒ <span class="math">(x·y)² ≤ ‖x‖²‖y‖²</span>.
+          Taking square root gives <span class="math">|x·y| ≤ ‖x‖‖y‖</span>.
+          <br><br>
+          <strong>Hölder's inequality (generalization):</strong> For p,q > 1 with 1/p + 1/q = 1,
+          <span class="math">∑ |x_i y_i| ≤ (∑|x_i|<sup>p</sup>)<sup>1/p</sup> (∑|y_i|<sup>q</sup>)<sup>1/q</sup></span>.
+          It follows from Young's inequality and convexity of log.
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <h2><i class="fas fa-chart-pie" style="color:#ffb347;"></i> Exercise 2 — Parabolic Regression & R²</h2>
+        <p style="margin-bottom: 12px; font-size: 1.05rem;">
+          Fit a parabola <span class="math">y = a x² + b x + c</span> and discuss R².
+          Compare with the linear case and check when R² equals the squared Pearson correlation.
+        </p>
+
+        <div class="flex-row">
+          <div class="flex-col">
+            <div class="canvas-wrapper">
+              <canvas id="regressionChart"></canvas>
+            </div>
+          </div>
+          <div class="flex-col">
+            <div style="background: #f6faff; border-radius: 18px; padding: 16px 18px; border: 1px solid #dae3f0;">
+              <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px;">
+                <div><i class="fas fa-circle" style="color:#1a2a4f;"></i> Data</div>
+                <div><i class="fas fa-minus" style="color:#e07c3c;"></i> Parabola fit</div>
+                <div><i class="fas fa-minus" style="color:#2b5797;"></i> Linear fit</div>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-label">R² (parabola)</div>
+                  <div class="stat-value" id="r2Parabola">—</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label">R² (linear)</div>
+                  <div class="stat-value" id="r2Linear">—</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-label">Pearson r²</div>
+                  <div class="stat-value" id="pearsonR2">—</div>
+                </div>
+              </div>
+              <p class="small-note" style="margin-top: 12px;">
+                <i class="fas fa-info-circle"></i>
+                For linear regression, R² = r² always. For parabola, R² ≥ r²; equality holds only if the quadratic term is zero (b=0) or data perfectly linear.
+              </p>
+              <div style="margin-top: 15px;">
+                <button class="btn btn-outline" id="newDataBtn"><i class="fas fa-dice"></i> Generate new data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theorem-box" style="background: #f7f2e9; border-left-color: #e07c3c;">
+          <i class="fas fa-chart-simple"></i>
+          <strong>R² and Pearson correlation:</strong>
+          In multiple linear regression (including polynomial features), R² is the proportion of variance explained.
+          It <em>coincides</em> with the squared Pearson correlation <span class="math">r²</span> only when the model is simple linear regression (one predictor).
+          For a parabola, R² ≥ r², and equality occurs if the coefficient of x² is exactly zero or if the data lie perfectly on a line (then parabola reduces to line).
+          Formally, <span class="math">R² = 1 - SS<sub>res</sub>/SS<sub>tot</sub></span>, and <span class="math">r² = (cov(x,y)/(σ<sub>x</sub>σ<sub>y</sub>))²</span>.
+          The parabola can capture curvature, so it always explains at least as much variance as the linear model.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>
+        <i class="fas fa-user-graduate"></i> Aditi Maharjan · 2287561
+      </div>
+      <div class="right">
+        <span><i class="fas fa-envelope"></i> aditi.maharjan67@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
